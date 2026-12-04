@@ -6,7 +6,6 @@ from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QFormLayout, Q
     QRadioButton, QMessageBox, QFileDialog, QSplitter, QFontComboBox)
 from .model import Node, text_style
 from copy import deepcopy
-from .layout import layout_model
 from . import dsl
 
 
@@ -114,8 +113,8 @@ class TextSettingsDialog(QDialog):
     def accept(self):
         candidate = deepcopy(self.model)
         try:
-            affected = candidate.apply_text_style(self.font.value(), self.font.scope.currentData(), self.diagram_id)
-            layout_model(candidate, affected)
+            candidate.apply_text_style(self.font.value(), self.font.scope.currentData(), self.diagram_id)
+            candidate.validate()
         except ValueError as e:
             QMessageBox.warning(self, 'Настройки текста', str(e))
             return
@@ -218,11 +217,8 @@ class PropertiesDialog(QDialog):
         candidate = deepcopy(self.model)
         d = candidate.diagram(self.diagram_id)
         o = d.node(self.obj.id) if self.is_node else next(a for a in d.arrows if a.id == self.obj.id)
-        affected = {d.id} if self.name.toPlainText().strip() != self.obj.name else set()
-        if not self.is_node and self.label_width.value() != self.obj.label_width:
-            affected.add(d.id)
         if not self.is_node and self.rename_all.isChecked():
-            affected |= candidate.rename_arrows(self.obj.name, self.name.toPlainText().strip())
+            candidate.rename_arrows(self.obj.name, self.name.toPlainText().strip())
         o.name, o.definition, o.color = self.name.toPlainText().strip(), self.definition.toPlainText(), self.color
         if self.is_node:
             o.author, o.number = self.author.text(), self.number.text()
@@ -234,8 +230,8 @@ class PropertiesDialog(QDialog):
             o.font_size, o.label_width = self.arrow_font_size.value(), self.label_width.value()
         try:
             if self.font.value() != self.font.initial or self.font.scope.currentData() != 'element':
-                affected |= candidate.apply_text_style(self.font.value(), self.font.scope.currentData(), d.id, o)
-            layout_model(candidate, affected)
+                candidate.apply_text_style(self.font.value(), self.font.scope.currentData(), d.id, o)
+            candidate.validate()
         except ValueError as e:
             QMessageBox.warning(self, 'Свойства элемента', str(e))
             return

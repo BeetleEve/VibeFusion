@@ -192,16 +192,17 @@ L.right --> R.left : "Payload"
         middle = d.node('M')
         self.assertFalse(any(segment_hits(a, b, QRectF(middle.x, middle.y, middle.w, middle.h)) for a, b in zip(pts, pts[1:])))
 
-    def test_failed_layout_keeps_model_unchanged(self):
+    def test_text_settings_allow_overflow_without_moving_elements(self):
         m = small_model()
         m.diagrams[0].nodes[0].name = 'ОченьДлинноеНеразрывноеСлово'*20
-        original = m.dumps()
-        dialog = TextSettingsDialog(m, 'A-0')
-        with patch('process_modeler.dialogs.QMessageBox.warning') as warning:
-            dialog.accept()
-        self.assertTrue(warning.called)
-        self.assertNotEqual(dialog.result(), QDialog.Accepted)
-        self.assertEqual(m.dumps(), original)
+        coordinates = [(n.x, n.y, n.w, n.h) for d in m.diagrams for n in d.nodes]
+        for dialog in (TextSettingsDialog(m, 'A-0'), PropertiesDialog(m.diagrams[0].nodes[0], m)):
+            dialog.font.size.setValue(30)
+            with patch('process_modeler.dialogs.QMessageBox.warning') as warning:
+                dialog.accept()
+            self.assertFalse(warning.called)
+            self.assertEqual(dialog.result(), QDialog.Accepted)
+        self.assertEqual(coordinates, [(n.x, n.y, n.w, n.h) for d in m.diagrams for n in d.nodes])
 
     def test_raw_parse_preserves_coordinates_when_explicitly_requested(self):
         code = '@startidef0\ndiagram A-0 "Raw"\nactivity "Work" as P at 1500,1200\n@endidef0'
