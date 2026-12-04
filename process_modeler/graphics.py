@@ -206,6 +206,8 @@ class LabelItem(QGraphicsTextItem):
     def mouseReleaseEvent(self, e):
         self.resizing = False
         super().mouseReleaseEvent(e)
+        if e.button() == Qt.LeftButton:
+            self.select_arrow()
         self.arrow.label = [self.pos().x(), self.pos().y()]
         self.arrow.label_leader = False
         self.editor.refresh_arrows()
