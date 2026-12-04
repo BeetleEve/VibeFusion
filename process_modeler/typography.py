@@ -10,7 +10,10 @@ def diagram_font(size, style=None):
     font.setPixelSize(round(size*96/72))
     font.setBold(style.get('font_bold', False))
     font.setItalic(style.get('font_italic', False))
-    font.setHintingPreference(QFont.PreferFullHinting)
+    # Full hinting rounds each glyph advance to screen pixels. At fractional
+    # diagram zoom this produces apparent spaces inside Cyrillic words.
+    font.setHintingPreference(QFont.PreferNoHinting)
+    font.setStyleStrategy(QFont.PreferAntialias)
     return font
 
 

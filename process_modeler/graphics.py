@@ -151,6 +151,7 @@ class LabelItem(QGraphicsTextItem):
         self.arrow, self.editor = arrow, editor
         self.setFont(diagram_font(arrow.font_size, arrow))
         self.setDefaultTextColor(QColor(arrow.text_color or arrow.color))
+        self.document().setUseDesignMetrics(True)
         self.document().setDefaultTextOption(QTextOption(Qt.AlignLeft))
         option = self.document().defaultTextOption()
         option.setWrapMode(QTextOption.WordWrap)
@@ -222,6 +223,7 @@ class NoteItem(QGraphicsTextItem):
     def __init__(self, note, editor):
         super().__init__(note['text'])
         self.note, self.editor = note, editor
+        self.document().setUseDesignMetrics(True)
         self.setFont(diagram_font(note.get('font_size', 14), note))
         option = self.document().defaultTextOption()
         option.setWrapMode(QTextOption.WordWrap)
