@@ -187,6 +187,13 @@ class LabelItem(QGraphicsTextItem):
             e.accept()
         else:
             super().mousePressEvent(e)
+        if e.button() == Qt.LeftButton:
+            self.select_arrow()
+
+    def select_arrow(self):
+        item = self.editor.arrows.get(self.arrow.id)
+        if item is not None:
+            item.setSelected(True)
 
     def mouseMoveEvent(self, e):
         if self.resizing:
