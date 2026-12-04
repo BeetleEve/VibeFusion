@@ -1,0 +1,76 @@
+@startuml
+model "NORDSEC 2.0 AS-IS"
+author "Голобоков Владимир Викторович"
+currency "?"
+
+diagram A-0 "Организовать бесплатное получение вещей жителями" type IDEF0
+activity "Организовать бесплатное получение вещей жителями" as A0 at 280,300 size 670,330 number "0" cost 0 frequency 1 duration 0 font 20 fill "#fffbee" color "#000000" child A0
+arrow i1 left(25,355) --> A0.left(0.2) : "Вещи, принесённые\nв «Тепло»"
+arrow i2 left(25,555) --> A0.left(0.78) : "Просьбы подобрать вещи"
+arrow c1 top(365,125) --> A0.top(0.13) : "Круг получателей\nи бесплатная\nвыдача"
+arrow c2 top(620,125) --> A0.top(0.51) : "Часы работы\n«Тепла»"
+arrow c3 top(850,125) --> A0.top(0.85) : "Перечень\nнужных вещей"
+arrow m1 bottom(385,745) --> A0.bottom(0.16) : "Работники и волонтёры «Тепла»"
+arrow m2 bottom(835,745) --> A0.bottom(0.83) : "Помещение и оснащение «Тепла»"
+arrow o1 A0.right(0.1) --> right(1170,330) : "Вещи у получателей"
+arrow o2 A0.right(0.3) --> right(1170,395) : "Непринятые вещи"
+arrow o3 A0.right(0.55) --> right(1170,480) : "Ответы посетителям\n«Тепла»"
+arrow o4 A0.right(0.85) --> right(1170,580) : "Сведения о приёме\nи выдаче вещей"
+
+diagram A0 "Организовать бесплатное получение вещей жителями" type IDEF0 parent A-0
+activity "Принять и осмотреть вещи" as A1 at 190,230 size 220,110 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000" child A1
+activity "Разобрать и разложить вещи" as A2 at 490,390 size 220,110 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000" child A2
+activity "Помочь выбрать и забрать вещи" as A3 at 790,550 size 220,110 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000" child A3
+arrow in left(25,285) --> A1.left(0.5) : "Вещи, принесённые в «Тепло»"
+arrow flow1 A1.right(0.5) --> A2.left(0.5) : "Принятые вещи"
+arrow flow2 A2.right(0.5) --> A3.left(0.5) : "Вещи для выдачи"
+arrow out A3.right(0.5) --> right(1170,605) : "Вещи у получателей"
+
+diagram A1 "Принять и осмотреть вещи" type IDEF0 parent A0
+activity "Осмотреть\nпринесённые вещи" as A11 at 205,220 size 210,110 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+activity "Отобрать вещи\nдля приёма" as A12 at 485,380 size 210,110 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+activity "Принять вещи и\nотметить поступление" as A13 at 765,540 size 235,110 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+arrow things left(25,276) --> A11.left(0.5) : "Вещи, принесённые\nв «Тепло»"
+label things 22,300
+arrow inspected A11.right(0.48) --> A12.left(0.4) : "Осмотренные\nвещи"
+label inspected 305,340
+arrow accepted A12.right(0.76) --> A13.left(0.4) : "Вещи, подходящие\nдля приёма"
+label accepted 590,505
+arrow rejected A12.right(0.2) --> right(1170,403) : "Непринятые вещи"
+label rejected 970,372
+arrow result A13.right(0.2) --> right(1170,562) : "Принятые вещи"
+label result 1005,530
+arrow records A13.right(0.68) --> right(1170,614) : "Сведения о приёме\nи выдаче вещей"
+label records 1000,620
+arrow list top(540,125) --> A12.top(0.27) : "Перечень нужных вещей"
+label list 295,110
+arrow hours top(730,125) --> A11.top(0.42) : "Часы работы «Тепла»"
+route hours 730,185 293,185
+label hours 743,140
+arrow workers bottom(115,745) --> A11.bottom(0.17) : "Работники и волонтёры «Тепла»"
+route workers 115,685 241,685
+label workers 125,711
+arrow room bottom(530,745) --> A11.bottom(0.4) : "Помещение и оснащение «Тепла»"
+route room 530,730 289,730
+label room 550,727
+arrow hours1 junction(hours,1,0.5) --> A12.top(0.6) : ""
+arrow workers1 junction(workers,1,0.8) --> A12.bottom(0.25) : ""
+arrow room1 junction(room,1,0.2) --> A12.bottom(0.7) : ""
+arrow hours2 junction(hours,1,0.5) --> A13.top(0.6) : ""
+arrow workers2 junction(workers,1,0.8) --> A13.bottom(0.25) : ""
+arrow room2 junction(room,1,0.2) --> A13.bottom(0.7) : ""
+
+diagram A2 "Разобрать и разложить вещи" type IDEF0 parent A0
+activity "Разобрать вещи по видам" as A21 at 185,220 size 230,115 number "1" cost 0 frequency 1 duration 0 font 15 fill "#fffbee" color "#000000"
+activity "Сгруппировать вещи" as A22 at 485,385 size 230,115 number "2" cost 0 frequency 1 duration 0 font 15 fill "#fffbee" color "#000000"
+activity "Разместить вещи для выдачи" as A23 at 785,550 size 230,115 number "3" cost 0 frequency 1 duration 0 font 15 fill "#fffbee" color "#000000"
+arrow A2f0 A21.right(0.5) --> A22.left(0.5) : "Вещи"
+arrow A2f1 A22.right(0.5) --> A23.left(0.5) : "Вещи"
+
+diagram A3 "Помочь выбрать и забрать вещи" type IDEF0 parent A0
+activity "Уточнить, что нужно" as A31 at 185,220 size 230,115 number "1" cost 0 frequency 1 duration 0 font 15 fill "#fffbee" color "#000000"
+activity "Подобрать вещи" as A32 at 485,385 size 230,115 number "2" cost 0 frequency 1 duration 0 font 15 fill "#fffbee" color "#000000"
+activity "Отдать вещи и отметить выдачу" as A33 at 785,550 size 230,115 number "3" cost 0 frequency 1 duration 0 font 15 fill "#fffbee" color "#000000"
+arrow A3f0 A31.right(0.5) --> A32.left(0.5) : "Вещи"
+arrow A3f1 A32.right(0.5) --> A33.left(0.5) : "Вещи"
+@enduml

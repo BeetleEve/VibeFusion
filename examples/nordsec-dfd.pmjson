@@ -1,0 +1,2217 @@
+{
+  "format": "process-modeler",
+  "version": 1,
+  "rendering": 2,
+  "name": "NordSec · DFD",
+  "author": "Александров Андрей",
+  "currency": "?",
+  "created": "04.12.2026",
+  "revision": "04.12.2026",
+  "status": "WORKING",
+  "diagrams": [
+    {
+      "id": "A-0",
+      "title": "Работа системы NordSec",
+      "notation": "DFD",
+      "parent": "",
+      "nodes": [
+        {
+          "id": "P0",
+          "name": "Работа системы NordSec",
+          "x": 445,
+          "y": 300,
+          "w": 340,
+          "h": 270,
+          "kind": "process",
+          "number": "0",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 20,
+          "child": "A0"
+        },
+        {
+          "id": "E1",
+          "name": "Пользователь",
+          "x": 20,
+          "y": 280,
+          "w": 140,
+          "h": 290,
+          "kind": "external",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "E2",
+          "name": "Волонтёр",
+          "x": 150,
+          "y": 675,
+          "w": 190,
+          "h": 65,
+          "kind": "external",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "E3",
+          "name": "Помещение",
+          "x": 875,
+          "y": 600,
+          "w": 205,
+          "h": 65,
+          "kind": "external",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "E4",
+          "name": "Благотворительные\nорганизации",
+          "x": 830,
+          "y": 160,
+          "w": 190,
+          "h": 115,
+          "kind": "external",
+          "number": "4",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "request0",
+          "name": "Запрос на размещение вещи",
+          "source": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.12758620689655173,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.06296296296296296,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            176,
+            292
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "request1",
+          "name": "Вещь, переданная пользователем",
+          "source": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.2413793103448276,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.18518518518518517,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            176,
+            325
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "request2",
+          "name": "Запрос на выдачу вещи",
+          "source": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.3620689655172414,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.3148148148148148,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            176,
+            360
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "response0",
+          "name": "Отказ в выдаче вещи",
+          "source": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.6111111111111112,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.6379310344827587,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            180,
+            441
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "response1",
+          "name": "Отчёт",
+          "source": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.7407407407407407,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.7586206896551724,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            180,
+            476
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "response2",
+          "name": "Отказ в приёме вещи",
+          "source": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.8703703703703703,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.8793103448275862,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            180,
+            511
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "response3",
+          "name": "Подтверждение в приёме вещи",
+          "source": {
+            "node": "P0",
+            "side": "left",
+            "ratio": 0.9814814814814815,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E1",
+            "side": "right",
+            "ratio": 0.9827586206896551,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            180,
+            541
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "accounting",
+          "name": "Данные для учёта",
+          "source": {
+            "node": "P0",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E4",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              615,
+              217.5
+            ]
+          ],
+          "label": [
+            635,
+            185
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "summary",
+          "name": "Сводные данные",
+          "source": {
+            "node": "E4",
+            "side": "bottom",
+            "ratio": 0.38,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "right",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            915,
+            305
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "place",
+          "name": "Команда на размещение вещи",
+          "source": {
+            "node": "P0",
+            "side": "right",
+            "ratio": 0.52,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E3",
+            "side": "top",
+            "ratio": 0.82,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              1043,
+              440.4
+            ]
+          ],
+          "label": [
+            805,
+            408
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "issue",
+          "name": "Команда на выдачу вещи",
+          "source": {
+            "node": "P0",
+            "side": "right",
+            "ratio": 0.75,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E3",
+            "side": "top",
+            "ratio": 0.35,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              946.75,
+              502.5
+            ]
+          ],
+          "label": [
+            805,
+            475
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "placed",
+          "name": "Статус размещения",
+          "source": {
+            "node": "E3",
+            "side": "left",
+            "ratio": 0.68,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "bottom",
+            "ratio": 0.8,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            720,
+            675
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "issued",
+          "name": "Статус выдачи",
+          "source": {
+            "node": "E3",
+            "side": "left",
+            "ratio": 0.23,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "bottom",
+            "ratio": 0.94,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            776.9679633867277,
+            575.1601830663616
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 134.1990846681923,
+          "font_size": 12
+        },
+        {
+          "id": "task",
+          "name": "Задание на проверку вещи",
+          "source": {
+            "node": "P0",
+            "side": "bottom",
+            "ratio": 0.38,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "E2",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            411.38443935926773,
+            722.6315789473683
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 270,
+          "font_size": 12
+        },
+        {
+          "id": "checked",
+          "name": "Результат\nпроверки",
+          "source": {
+            "node": "E2",
+            "side": "top",
+            "ratio": 0.85,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P0",
+            "side": "bottom",
+            "ratio": 0.15,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            216.54462242562929,
+            601.9679633867277
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 88.48970251716247,
+          "font_size": 12
+        }
+      ],
+      "notes": [
+        {
+          "text": "Цель: моделирование существующих\nинформационных потоков (AS-IS)\nпередачи б/у вещей",
+          "x": 25,
+          "y": 120,
+          "width": 430
+        },
+        {
+          "text": "Точка зрения: администратор системы",
+          "x": 25,
+          "y": 225,
+          "width": 435
+        }
+      ]
+    },
+    {
+      "id": "A0",
+      "title": "Работа системы NordSec",
+      "notation": "DFD",
+      "parent": "A-0",
+      "nodes": [
+        {
+          "id": "P1",
+          "name": "Приём вещей",
+          "x": 180,
+          "y": 260,
+          "w": 200,
+          "h": 105,
+          "kind": "process",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": "A1"
+        },
+        {
+          "id": "P2",
+          "name": "Хранение и\nраспределение",
+          "x": 300,
+          "y": 545,
+          "w": 235,
+          "h": 105,
+          "kind": "process",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": "A2"
+        },
+        {
+          "id": "P3",
+          "name": "Выдача вещей",
+          "x": 750,
+          "y": 505,
+          "w": 195,
+          "h": 105,
+          "kind": "process",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": "A3"
+        },
+        {
+          "id": "P4",
+          "name": "Формирование\nотчётов",
+          "x": 865,
+          "y": 170,
+          "w": 210,
+          "h": 105,
+          "kind": "process",
+          "number": "4",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "D1",
+          "name": "Список вещей",
+          "x": 435,
+          "y": 240,
+          "w": 205,
+          "h": 65,
+          "kind": "store",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "D2",
+          "name": "Журнал\nопераций",
+          "x": 510,
+          "y": 405,
+          "w": 185,
+          "h": 70,
+          "kind": "store",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "D3",
+          "name": "Готовые\nотчёты",
+          "x": 975,
+          "y": 390,
+          "w": 180,
+          "h": 75,
+          "kind": "store",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "request_place",
+          "name": "Запрос на размещение вещи",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 280,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "target": {
+            "node": "P1",
+            "side": "left",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            25,
+            235
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "supplied",
+          "name": "Вещь, переданная\nпользователем",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 325,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "target": {
+            "node": "P1",
+            "side": "left",
+            "ratio": 0.65,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            25,
+            335
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "request_issue",
+          "name": "Запрос на выдачу вещи",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 575,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "target": {
+            "node": "P2",
+            "side": "left",
+            "ratio": 0.3,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            25,
+            550
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "confirm",
+          "name": "Подтверждение\nприёма",
+          "source": {
+            "node": "P1",
+            "side": "bottom",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 425,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "via": [],
+          "label": [
+            25,
+            430
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "reject",
+          "name": "Отказ в приёме",
+          "source": {
+            "node": "P1",
+            "side": "bottom",
+            "ratio": 0.1,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 480,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "via": [],
+          "label": [
+            25,
+            485
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "result",
+          "name": "Результат проверки",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 245,
+            "y": 750,
+            "junction": "",
+            "segment": 0,
+            "boundary": "bottom"
+          },
+          "target": {
+            "node": "P1",
+            "side": "bottom",
+            "ratio": 0.55,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            220,
+            715
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "report",
+          "name": "Отчёт",
+          "source": {
+            "node": "P4",
+            "side": "left",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 150,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "via": [],
+          "label": [
+            115,
+            124
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "accounting",
+          "name": "Данные для учёта",
+          "source": {
+            "node": "P4",
+            "side": "top",
+            "ratio": 0.67,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 1005,
+            "y": 120,
+            "junction": "",
+            "segment": 0,
+            "boundary": "top"
+          },
+          "via": [],
+          "label": [
+            1020,
+            120
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "status",
+          "name": "Статус размещения",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 450,
+            "y": 750,
+            "junction": "",
+            "segment": 0,
+            "boundary": "bottom"
+          },
+          "target": {
+            "node": "P2",
+            "side": "bottom",
+            "ratio": 0.65,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            460,
+            690
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "issued_status",
+          "name": "Статус выдачи",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 810,
+            "y": 750,
+            "junction": "",
+            "segment": 0,
+            "boundary": "bottom"
+          },
+          "target": {
+            "node": "P3",
+            "side": "bottom",
+            "ratio": 0.3,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            820,
+            690
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "inventory",
+          "name": "Данные принятой вещи",
+          "source": {
+            "node": "P1",
+            "side": "right",
+            "ratio": 0.3,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "D1",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            390,
+            200
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "operation",
+          "name": "Запись о приёме",
+          "source": {
+            "node": "P1",
+            "side": "right",
+            "ratio": 0.8,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "D2",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            375,
+            370
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "stock",
+          "name": "Готовые к выдаче вещи",
+          "source": {
+            "node": "D1",
+            "side": "bottom",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P2",
+            "side": "top",
+            "ratio": 0.65,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            405,
+            475
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "distribution",
+          "name": "Подготовленная вещь",
+          "source": {
+            "node": "P2",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P3",
+            "side": "left",
+            "ratio": 0.55,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            555,
+            570
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "update_status",
+          "name": "Обновление статуса",
+          "source": {
+            "node": "P3",
+            "side": "top",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "D1",
+            "side": "right",
+            "ratio": 0.7,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              798.75,
+              285.5
+            ]
+          ],
+          "label": [
+            700,
+            310
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "issue_record",
+          "name": "Запись о выдаче",
+          "source": {
+            "node": "P3",
+            "side": "left",
+            "ratio": 0.15,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "D2",
+            "side": "bottom",
+            "ratio": 0.6,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            680,
+            475
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "report_data",
+          "name": "Накопленные данные",
+          "source": {
+            "node": "D2",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P4",
+            "side": "left",
+            "ratio": 0.65,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            710,
+            365
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "summary",
+          "name": "Сводка по вещам",
+          "source": {
+            "node": "D1",
+            "side": "top",
+            "ratio": 0.6,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P4",
+            "side": "left",
+            "ratio": 0.4,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            650,
+            185
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "ready_report",
+          "name": "Сформированный отчёт",
+          "source": {
+            "node": "P4",
+            "side": "bottom",
+            "ratio": 0.75,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "D3",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            1070,
+            305
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A1",
+      "title": "Приём вещей",
+      "notation": "DFD",
+      "parent": "A0",
+      "nodes": [
+        {
+          "id": "P11",
+          "name": "Проверка вещи",
+          "x": 190,
+          "y": 220,
+          "w": 215,
+          "h": 110,
+          "kind": "process",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "P12",
+          "name": "Регистрация вещи",
+          "x": 480,
+          "y": 385,
+          "w": 215,
+          "h": 110,
+          "kind": "process",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "P13",
+          "name": "Сортировка",
+          "x": 770,
+          "y": 550,
+          "w": 215,
+          "h": 110,
+          "kind": "process",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "supplied",
+          "name": "Вещь, переданная\nпользователем",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 255,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "target": {
+            "node": "P11",
+            "side": "left",
+            "ratio": 0.3,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            25,
+            210
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "request",
+          "name": "Запрос на\nразмещение вещи",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 20,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": "left"
+          },
+          "target": {
+            "node": "P11",
+            "side": "left",
+            "ratio": 0.72,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            25,
+            300
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "reject",
+          "name": "Отказ в приёме вещи",
+          "source": {
+            "node": "P11",
+            "side": "right",
+            "ratio": 0.3,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1180,
+            "y": 255,
+            "junction": "",
+            "segment": 0,
+            "boundary": "right"
+          },
+          "via": [],
+          "label": [
+            985,
+            220
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "confirm",
+          "name": "Подтверждение приёма",
+          "source": {
+            "node": "P11",
+            "side": "right",
+            "ratio": 0.72,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1180,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": "right"
+          },
+          "via": [],
+          "label": [
+            975,
+            305
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "data",
+          "name": "Данные принятой вещи",
+          "source": {
+            "node": "P12",
+            "side": "right",
+            "ratio": 0.32,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1180,
+            "y": 420,
+            "junction": "",
+            "segment": 0,
+            "boundary": "right"
+          },
+          "via": [],
+          "label": [
+            985,
+            385
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "record",
+          "name": "Запись о приёме вещи",
+          "source": {
+            "node": "P13",
+            "side": "right",
+            "ratio": 0.32,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1180,
+            "y": 585,
+            "junction": "",
+            "segment": 0,
+            "boundary": "right"
+          },
+          "via": [],
+          "label": [
+            985,
+            550
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "command",
+          "name": "Команда на размещение",
+          "source": {
+            "node": "P13",
+            "side": "right",
+            "ratio": 0.73,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1180,
+            "y": 630,
+            "junction": "",
+            "segment": 0,
+            "boundary": "right"
+          },
+          "via": [],
+          "label": [
+            985,
+            635
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "result",
+          "name": "Результат\nпроверки",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 245,
+            "y": 750,
+            "junction": "",
+            "segment": 0,
+            "boundary": "bottom"
+          },
+          "target": {
+            "node": "P11",
+            "side": "bottom",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            255,
+            695
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "checked",
+          "name": "Данные о принятых вещах",
+          "source": {
+            "node": "P11",
+            "side": "bottom",
+            "ratio": 0.65,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P12",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            310,
+            340
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "registered",
+          "name": "Данные о зарегистрированных вещах",
+          "source": {
+            "node": "P12",
+            "side": "bottom",
+            "ratio": 0.55,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "P13",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            590,
+            510
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A2",
+      "title": "Хранение и распределение",
+      "notation": "DFD",
+      "parent": "A0",
+      "nodes": [
+        {
+          "id": "A2P1",
+          "name": "Хранение вещей",
+          "x": 190,
+          "y": 220,
+          "w": 220,
+          "h": 110,
+          "kind": "process",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "A2P2",
+          "name": "Подготовка вещей к выдаче",
+          "x": 480,
+          "y": 385,
+          "w": 220,
+          "h": 110,
+          "kind": "process",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "A2P3",
+          "name": "Передача в зону выдачи",
+          "x": 770,
+          "y": 550,
+          "w": 220,
+          "h": 110,
+          "kind": "process",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "flow0",
+          "name": "Данные вещи",
+          "source": {
+            "node": "A2P1",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A2P2",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "flow1",
+          "name": "Данные вещи",
+          "source": {
+            "node": "A2P2",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A2P3",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A3",
+      "title": "Выдача вещей",
+      "notation": "DFD",
+      "parent": "A0",
+      "nodes": [
+        {
+          "id": "A3P1",
+          "name": "Проверка условий выдачи",
+          "x": 190,
+          "y": 220,
+          "w": 220,
+          "h": 110,
+          "kind": "process",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "A3P2",
+          "name": "Выдача вещи",
+          "x": 480,
+          "y": 385,
+          "w": 220,
+          "h": 110,
+          "kind": "process",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "A3P3",
+          "name": "Обновление статуса",
+          "x": 770,
+          "y": 550,
+          "w": 220,
+          "h": 110,
+          "kind": "process",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "flow0",
+          "name": "Данные вещи",
+          "source": {
+            "node": "A3P1",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A3P2",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        },
+        {
+          "id": "flow1",
+          "name": "Данные вещи",
+          "source": {
+            "node": "A3P2",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A3P3",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 12
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "show_costs": true
+}

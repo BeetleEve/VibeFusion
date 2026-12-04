@@ -1,0 +1,13 @@
+@startdfd
+model "Обработка заказов"
+currency "₽"
+diagram A-0 "Обработка заказов"
+external "Покупатель" as E1 at 85,270 size 180,105
+process "Принять заказ" as P1 at 420,260 number 1 cost 150
+store "Заказы" as D1 at 820,270 size 220,100
+process "Подготовить ответ" as P2 at 430,520 number 2
+E1.right --> P1.left : "Заказ"
+P1.right --> D1.left : "Данные заказа"
+D1.bottom --> P2.right : "Статус заказа"
+P2.left --> E1.bottom : "Подтверждение"
+@end

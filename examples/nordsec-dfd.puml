@@ -1,0 +1,134 @@
+@startuml
+model "NordSec · DFD"
+author "Александров Андрей"
+currency "?"
+
+diagram A-0 "Работа системы NordSec" type DFD
+process "Работа системы NordSec" as P0 at 445,300 size 340,270 number "0" cost 0 frequency 1 duration 0 font 20 fill "#fffbee" color "#000000" child A0
+external "Пользователь" as E1 at 20,280 size 140,290 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+external "Волонтёр" as E2 at 150,675 size 190,65 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+external "Помещение" as E3 at 875,600 size 205,65 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+external "Благотворительные\nорганизации" as E4 at 830,160 size 190,115 number "4" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+arrow request0 E1.right(0.127586) --> P0.left(0.062963) : "Запрос на размещение вещи"
+label request0 176,292
+arrow request1 E1.right(0.241379) --> P0.left(0.185185) : "Вещь, переданная пользователем"
+label request1 176,325
+arrow request2 E1.right(0.362069) --> P0.left(0.314815) : "Запрос на выдачу вещи"
+label request2 176,360
+arrow response0 P0.left(0.611111) --> E1.right(0.637931) : "Отказ в выдаче вещи"
+label response0 180,441
+arrow response1 P0.left(0.740741) --> E1.right(0.758621) : "Отчёт"
+label response1 180,476
+arrow response2 P0.left(0.87037) --> E1.right(0.87931) : "Отказ в приёме вещи"
+label response2 180,511
+arrow response3 P0.left(0.981481) --> E1.right(0.982759) : "Подтверждение в приёме вещи"
+label response3 180,541
+arrow accounting P0.top(0.5) --> E4.left(0.5) : "Данные для учёта"
+route accounting 615,217.5
+label accounting 635,185
+arrow summary E4.bottom(0.38) --> P0.right(0.25) : "Сводные данные"
+label summary 915,305
+arrow place P0.right(0.52) --> E3.top(0.82) : "Команда на размещение вещи"
+route place 1043,440.4
+label place 805,408
+arrow issue P0.right(0.75) --> E3.top(0.35) : "Команда на выдачу вещи"
+route issue 946.75,502.5
+label issue 805,475
+arrow placed E3.left(0.68) --> P0.bottom(0.8) : "Статус размещения"
+label placed 720,675
+arrow issued E3.left(0.23) --> P0.bottom(0.94) : "Статус выдачи"
+label issued 775,585
+arrow task P0.bottom(0.38) --> E2.right(0.5) : "Задание на проверку вещи"
+label task 435,700
+arrow checked E2.top(0.85) --> P0.bottom(0.15) : "Результат\nпроверки"
+label checked 250,600
+note "Цель: моделирование существующих\nинформационных потоков (AS-IS)\nпередачи б/у вещей" at 25,120
+note "Точка зрения: администратор системы" at 25,225
+
+diagram A0 "Работа системы NordSec" type DFD parent A-0
+process "Приём вещей" as P1 at 180,260 size 200,105 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000" child A1
+process "Хранение и\nраспределение" as P2 at 300,545 size 235,105 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000" child A2
+process "Выдача вещей" as P3 at 750,505 size 195,105 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000" child A3
+process "Формирование\nотчётов" as P4 at 865,170 size 210,105 number "4" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+store "Список вещей" as D1 at 435,240 size 205,65 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+store "Журнал\nопераций" as D2 at 510,405 size 185,70 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+store "Готовые\nотчёты" as D3 at 975,390 size 180,75 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+arrow request_place left(20,280) --> P1.left(0.2) : "Запрос на размещение вещи"
+label request_place 25,235
+arrow supplied left(20,325) --> P1.left(0.65) : "Вещь, переданная\nпользователем"
+label supplied 25,335
+arrow request_issue left(20,575) --> P2.left(0.3) : "Запрос на выдачу вещи"
+label request_issue 25,550
+arrow confirm P1.bottom(0.25) --> left(20,425) : "Подтверждение\nприёма"
+label confirm 25,430
+arrow reject P1.bottom(0.1) --> left(20,480) : "Отказ в приёме"
+label reject 25,485
+arrow result bottom(245,750) --> P1.bottom(0.55) : "Результат проверки"
+label result 220,715
+arrow report P4.left(0.2) --> left(20,150) : "Отчёт"
+label report 115,124
+arrow accounting P4.top(0.67) --> top(1005,120) : "Данные для учёта"
+label accounting 1020,120
+arrow status bottom(450,750) --> P2.bottom(0.65) : "Статус размещения"
+label status 460,690
+arrow issued_status bottom(810,750) --> P3.bottom(0.3) : "Статус выдачи"
+label issued_status 820,690
+arrow inventory P1.right(0.3) --> D1.left(0.5) : "Данные принятой вещи"
+label inventory 390,200
+arrow operation P1.right(0.8) --> D2.left(0.5) : "Запись о приёме"
+label operation 375,370
+arrow stock D1.bottom(0.25) --> P2.top(0.65) : "Готовые к выдаче вещи"
+label stock 405,475
+arrow distribution P2.right(0.5) --> P3.left(0.55) : "Подготовленная вещь"
+label distribution 555,570
+arrow update_status P3.top(0.25) --> D1.right(0.7) : "Обновление статуса"
+route update_status 798.75,285.5
+label update_status 700,310
+arrow issue_record P3.left(0.15) --> D2.bottom(0.6) : "Запись о выдаче"
+label issue_record 680,475
+arrow report_data D2.right(0.5) --> P4.left(0.65) : "Накопленные данные"
+label report_data 710,365
+arrow summary D1.top(0.6) --> P4.left(0.4) : "Сводка по вещам"
+label summary 650,185
+arrow ready_report P4.bottom(0.75) --> D3.top(0.5) : "Сформированный отчёт"
+label ready_report 1070,305
+
+diagram A1 "Приём вещей" type DFD parent A0
+process "Проверка вещи" as P11 at 190,220 size 215,110 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+process "Регистрация вещи" as P12 at 480,385 size 215,110 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+process "Сортировка" as P13 at 770,550 size 215,110 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+arrow supplied left(20,255) --> P11.left(0.3) : "Вещь, переданная\nпользователем"
+label supplied 25,210
+arrow request left(20,300) --> P11.left(0.72) : "Запрос на\nразмещение вещи"
+label request 25,300
+arrow reject P11.right(0.3) --> right(1180,255) : "Отказ в приёме вещи"
+label reject 985,220
+arrow confirm P11.right(0.72) --> right(1180,300) : "Подтверждение приёма"
+label confirm 975,305
+arrow data P12.right(0.32) --> right(1180,420) : "Данные принятой вещи"
+label data 985,385
+arrow record P13.right(0.32) --> right(1180,585) : "Запись о приёме вещи"
+label record 985,550
+arrow command P13.right(0.73) --> right(1180,630) : "Команда на размещение"
+label command 985,635
+arrow result bottom(245,750) --> P11.bottom(0.25) : "Результат\nпроверки"
+label result 255,695
+arrow checked P11.bottom(0.65) --> P12.left(0.5) : "Данные о принятых вещах"
+label checked 310,340
+arrow registered P12.bottom(0.55) --> P13.left(0.5) : "Данные о зарегистрированных вещах"
+label registered 590,510
+
+diagram A2 "Хранение и распределение" type DFD parent A0
+process "Хранение вещей" as A2P1 at 190,220 size 220,110 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+process "Подготовка вещей к выдаче" as A2P2 at 480,385 size 220,110 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+process "Передача в зону выдачи" as A2P3 at 770,550 size 220,110 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+arrow flow0 A2P1.right(0.5) --> A2P2.left(0.5) : "Данные вещи"
+arrow flow1 A2P2.right(0.5) --> A2P3.left(0.5) : "Данные вещи"
+
+diagram A3 "Выдача вещей" type DFD parent A0
+process "Проверка условий выдачи" as A3P1 at 190,220 size 220,110 number "1" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+process "Выдача вещи" as A3P2 at 480,385 size 220,110 number "2" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+process "Обновление статуса" as A3P3 at 770,550 size 220,110 number "3" cost 0 frequency 1 duration 0 font 14 fill "#fffbee" color "#000000"
+arrow flow0 A3P1.right(0.5) --> A3P2.left(0.5) : "Данные вещи"
+arrow flow1 A3P2.right(0.5) --> A3P3.left(0.5) : "Данные вещи"
+@enduml

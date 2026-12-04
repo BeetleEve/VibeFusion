@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.idea/
+build/
+dist/
+recovery/
+*.bak
+*.pmjson.tmp
+.env
+.env.*

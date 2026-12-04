@@ -1,0 +1,1528 @@
+{
+  "format": "process-modeler",
+  "version": 1,
+  "rendering": 2,
+  "name": "NORDSEC 2.0 AS-IS",
+  "author": "Голобоков Владимир Викторович",
+  "currency": "?",
+  "created": "04.12.2026",
+  "revision": "04.12.2026",
+  "status": "WORKING",
+  "diagrams": [
+    {
+      "id": "A-0",
+      "title": "Организовать бесплатное получение вещей жителями",
+      "notation": "IDEF0",
+      "parent": "",
+      "nodes": [
+        {
+          "id": "A0",
+          "name": "Организовать бесплатное получение вещей жителями",
+          "x": 280,
+          "y": 300,
+          "w": 670,
+          "h": 330,
+          "kind": "activity",
+          "number": "0",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 20,
+          "child": "A0"
+        }
+      ],
+      "arrows": [
+        {
+          "id": "i1",
+          "name": "Вещи, принесённые\nв «Тепло»",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 25,
+            "y": 355,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "left",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "i2",
+          "name": "Просьбы подобрать вещи",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 25,
+            "y": 555,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "left",
+            "ratio": 0.78,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "c1",
+          "name": "Круг получателей\nи бесплатная\nвыдача",
+          "source": {
+            "node": "",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 365,
+            "y": 125,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "top",
+            "ratio": 0.13,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "c2",
+          "name": "Часы работы\n«Тепла»",
+          "source": {
+            "node": "",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 620,
+            "y": 125,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "top",
+            "ratio": 0.51,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "c3",
+          "name": "Перечень\nнужных вещей",
+          "source": {
+            "node": "",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 850,
+            "y": 125,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "top",
+            "ratio": 0.85,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "m1",
+          "name": "Работники и волонтёры «Тепла»",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 385,
+            "y": 745,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "bottom",
+            "ratio": 0.16,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "m2",
+          "name": "Помещение и оснащение «Тепла»",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 835,
+            "y": 745,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A0",
+            "side": "bottom",
+            "ratio": 0.83,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "o1",
+          "name": "Вещи у получателей",
+          "source": {
+            "node": "A0",
+            "side": "right",
+            "ratio": 0.1,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 330,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "o2",
+          "name": "Непринятые вещи",
+          "source": {
+            "node": "A0",
+            "side": "right",
+            "ratio": 0.3,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 395,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "o3",
+          "name": "Ответы посетителям\n«Тепла»",
+          "source": {
+            "node": "A0",
+            "side": "right",
+            "ratio": 0.55,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 480,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "o4",
+          "name": "Сведения о приёме\nи выдаче вещей",
+          "source": {
+            "node": "A0",
+            "side": "right",
+            "ratio": 0.85,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 580,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A0",
+      "title": "Организовать бесплатное получение вещей жителями",
+      "notation": "IDEF0",
+      "parent": "A-0",
+      "nodes": [
+        {
+          "id": "A1",
+          "name": "Принять и осмотреть вещи",
+          "x": 190,
+          "y": 230,
+          "w": 220,
+          "h": 110,
+          "kind": "activity",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": "A1"
+        },
+        {
+          "id": "A2",
+          "name": "Разобрать и разложить вещи",
+          "x": 490,
+          "y": 390,
+          "w": 220,
+          "h": 110,
+          "kind": "activity",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": "A2"
+        },
+        {
+          "id": "A3",
+          "name": "Помочь выбрать и забрать вещи",
+          "x": 790,
+          "y": 550,
+          "w": 220,
+          "h": 110,
+          "kind": "activity",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": "A3"
+        }
+      ],
+      "arrows": [
+        {
+          "id": "in",
+          "name": "Вещи, принесённые в «Тепло»",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 25,
+            "y": 285,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A1",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "flow1",
+          "name": "Принятые вещи",
+          "source": {
+            "node": "A1",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A2",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "flow2",
+          "name": "Вещи для выдачи",
+          "source": {
+            "node": "A2",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A3",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "out",
+          "name": "Вещи у получателей",
+          "source": {
+            "node": "A3",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 605,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A1",
+      "title": "Принять и осмотреть вещи",
+      "notation": "IDEF0",
+      "parent": "A0",
+      "nodes": [
+        {
+          "id": "A11",
+          "name": "Осмотреть\nпринесённые вещи",
+          "x": 205,
+          "y": 220,
+          "w": 210,
+          "h": 110,
+          "kind": "activity",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "A12",
+          "name": "Отобрать вещи\nдля приёма",
+          "x": 485,
+          "y": 380,
+          "w": 210,
+          "h": 110,
+          "kind": "activity",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        },
+        {
+          "id": "A13",
+          "name": "Принять вещи и\nотметить поступление",
+          "x": 765,
+          "y": 540,
+          "w": 235,
+          "h": 110,
+          "kind": "activity",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 14,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "things",
+          "name": "Вещи, принесённые\nв «Тепло»",
+          "source": {
+            "node": "",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 25,
+            "y": 276,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A11",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            22,
+            300
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "inspected",
+          "name": "Осмотренные\nвещи",
+          "source": {
+            "node": "A11",
+            "side": "right",
+            "ratio": 0.48,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A12",
+            "side": "left",
+            "ratio": 0.4,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            305,
+            340
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "accepted",
+          "name": "Вещи, подходящие\nдля приёма",
+          "source": {
+            "node": "A12",
+            "side": "right",
+            "ratio": 0.76,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A13",
+            "side": "left",
+            "ratio": 0.4,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            590,
+            505
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "rejected",
+          "name": "Непринятые вещи",
+          "source": {
+            "node": "A12",
+            "side": "right",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 403,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            970,
+            372
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "result",
+          "name": "Принятые вещи",
+          "source": {
+            "node": "A13",
+            "side": "right",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 562,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            1005,
+            530
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "records",
+          "name": "Сведения о приёме\nи выдаче вещей",
+          "source": {
+            "node": "A13",
+            "side": "right",
+            "ratio": 0.68,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 1170,
+            "y": 614,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            1000,
+            620
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "list",
+          "name": "Перечень нужных вещей",
+          "source": {
+            "node": "",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 540,
+            "y": 125,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A12",
+            "side": "top",
+            "ratio": 0.27,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": [
+            295,
+            110
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "hours",
+          "name": "Часы работы «Тепла»",
+          "source": {
+            "node": "",
+            "side": "top",
+            "ratio": 0.5,
+            "x": 730,
+            "y": 125,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A11",
+            "side": "top",
+            "ratio": 0.42,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              730,
+              185
+            ],
+            [
+              293,
+              185
+            ]
+          ],
+          "label": [
+            743,
+            140
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "workers",
+          "name": "Работники и волонтёры «Тепла»",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 115,
+            "y": 745,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A11",
+            "side": "bottom",
+            "ratio": 0.17,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              115,
+              685
+            ],
+            [
+              241,
+              685
+            ]
+          ],
+          "label": [
+            125,
+            711
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "room",
+          "name": "Помещение и оснащение «Тепла»",
+          "source": {
+            "node": "",
+            "side": "bottom",
+            "ratio": 0.5,
+            "x": 530,
+            "y": 745,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A11",
+            "side": "bottom",
+            "ratio": 0.4,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [
+            [
+              530,
+              730
+            ],
+            [
+              289,
+              730
+            ]
+          ],
+          "label": [
+            550,
+            727
+          ],
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "hours1",
+          "name": "",
+          "source": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "hours",
+            "segment": 1,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A12",
+            "side": "top",
+            "ratio": 0.6,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "workers1",
+          "name": "",
+          "source": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.8,
+            "x": 50,
+            "y": 300,
+            "junction": "workers",
+            "segment": 1,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A12",
+            "side": "bottom",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "room1",
+          "name": "",
+          "source": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "room",
+            "segment": 1,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A12",
+            "side": "bottom",
+            "ratio": 0.7,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "hours2",
+          "name": "",
+          "source": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "hours",
+            "segment": 1,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A13",
+            "side": "top",
+            "ratio": 0.6,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "workers2",
+          "name": "",
+          "source": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.8,
+            "x": 50,
+            "y": 300,
+            "junction": "workers",
+            "segment": 1,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A13",
+            "side": "bottom",
+            "ratio": 0.25,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "room2",
+          "name": "",
+          "source": {
+            "node": "",
+            "side": "right",
+            "ratio": 0.2,
+            "x": 50,
+            "y": 300,
+            "junction": "room",
+            "segment": 1,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A13",
+            "side": "bottom",
+            "ratio": 0.7,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A2",
+      "title": "Разобрать и разложить вещи",
+      "notation": "IDEF0",
+      "parent": "A0",
+      "nodes": [
+        {
+          "id": "A21",
+          "name": "Разобрать вещи по видам",
+          "x": 185,
+          "y": 220,
+          "w": 230,
+          "h": 115,
+          "kind": "activity",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 15,
+          "child": ""
+        },
+        {
+          "id": "A22",
+          "name": "Сгруппировать вещи",
+          "x": 485,
+          "y": 385,
+          "w": 230,
+          "h": 115,
+          "kind": "activity",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 15,
+          "child": ""
+        },
+        {
+          "id": "A23",
+          "name": "Разместить вещи для выдачи",
+          "x": 785,
+          "y": 550,
+          "w": 230,
+          "h": 115,
+          "kind": "activity",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 15,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "A2f0",
+          "name": "Вещи",
+          "source": {
+            "node": "A21",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A22",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "A2f1",
+          "name": "Вещи",
+          "source": {
+            "node": "A22",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A23",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "A3",
+      "title": "Помочь выбрать и забрать вещи",
+      "notation": "IDEF0",
+      "parent": "A0",
+      "nodes": [
+        {
+          "id": "A31",
+          "name": "Уточнить, что нужно",
+          "x": 185,
+          "y": 220,
+          "w": 230,
+          "h": 115,
+          "kind": "activity",
+          "number": "1",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 15,
+          "child": ""
+        },
+        {
+          "id": "A32",
+          "name": "Подобрать вещи",
+          "x": 485,
+          "y": 385,
+          "w": 230,
+          "h": 115,
+          "kind": "activity",
+          "number": "2",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 15,
+          "child": ""
+        },
+        {
+          "id": "A33",
+          "name": "Отдать вещи и отметить выдачу",
+          "x": 785,
+          "y": 550,
+          "w": 230,
+          "h": 115,
+          "kind": "activity",
+          "number": "3",
+          "cost": 0,
+          "frequency": 1,
+          "duration": 0,
+          "definition": "",
+          "author": "",
+          "fill": "#fffbee",
+          "color": "#000000",
+          "font_size": 15,
+          "child": ""
+        }
+      ],
+      "arrows": [
+        {
+          "id": "A3f0",
+          "name": "Вещи",
+          "source": {
+            "node": "A31",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A32",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        },
+        {
+          "id": "A3f1",
+          "name": "Вещи",
+          "source": {
+            "node": "A32",
+            "side": "right",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "target": {
+            "node": "A33",
+            "side": "left",
+            "ratio": 0.5,
+            "x": 50,
+            "y": 300,
+            "junction": "",
+            "segment": 0,
+            "boundary": ""
+          },
+          "via": [],
+          "label": null,
+          "definition": "",
+          "color": "#000000",
+          "dashed": false,
+          "tunnel_start": false,
+          "tunnel_end": false,
+          "label_width": 190,
+          "font_size": 14
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "show_costs": true
+}
