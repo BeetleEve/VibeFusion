@@ -345,6 +345,10 @@ class CodeDialog(QDialog):
             result = dsl.parse(self.editor.toPlainText())
             self.message.setStyleSheet('color: #006000')
             self.message.setText(f'Код корректен: {len(result.diagrams)} диаграмм, {sum(len(d.nodes) for d in result.diagrams)} блоков, {sum(len(d.arrows) for d in result.diagrams)} стрелок.')
+            if getattr(result, 'layout_warnings', []):
+                self.message.setStyleSheet('color: #805000')
+                self.message.setText(self.message.text()+' Не удалось вместить листы: '+
+                                     ', '.join(result.layout_warnings)+'. Вставка разрешена; сохранены координаты из кода.')
             return result
         except (ValueError, KeyError) as e:
             self.message.setStyleSheet('color: #a00000')

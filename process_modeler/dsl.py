@@ -168,8 +168,19 @@ def parse(text, auto_layout=True):
                     n.child = d.id
     model.validate()
     if auto_layout:
-        from .layout import layout_model
-        layout_model(model)
+        from copy import deepcopy
+        from .layout import arrange, LayoutError
+        model.layout_warnings = []
+        for i, original in enumerate(model.diagrams):
+            candidate = deepcopy(original)
+            try:
+                arrange(candidate, model=model)
+            except LayoutError:
+                # Import the original geometry, never a partially packed page.
+                model.layout_warnings.append(original.id)
+            else:
+                model.diagrams[i] = candidate
+        model.validate()
     return model
 
 

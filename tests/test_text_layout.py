@@ -29,6 +29,19 @@ def small_model():
 
 
 class TextAndLayoutTests(unittest.TestCase):
+    def test_oversized_import_is_allowed_and_preserves_original_geometry(self):
+        from process_modeler.dialogs import CodeDialog
+        code = '@startdfd\ndiagram A-0 "Large"\nprocess "'+('Длинноеслово'*50)+'" as P at 1500,950 size 800,500\n@end'
+        raw = dsl.parse(code, auto_layout=False)
+        result = dsl.parse(code)
+        self.assertEqual(result.dumps(), raw.dumps())
+        dialog = CodeDialog(new_model())
+        dialog.editor.setPlainText(code)
+        dialog.apply()
+        self.assertEqual(dialog.result(), QDialog.Accepted)
+        self.assertEqual(dialog.result_model.dumps(), raw.dumps())
+        self.assertIn('Вставка разрешена', dialog.message.text())
+
     def test_scopes_apply_all_text_without_changing_content_or_lines(self):
         for scope in ('element', 'page', 'model'):
             m = small_model()

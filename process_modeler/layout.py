@@ -14,8 +14,12 @@ AREA = QRectF(24, 124, 1152, 622)
 NODES = QRectF(90, 180, 1020, 510)
 
 
+class LayoutError(ValueError):
+    """The valid graph cannot be packed readably onto this fixed-size page."""
+
+
 def fail(d):
-    raise ValueError(f'Диаграмма {d.id}: текст и блоки не помещаются на листе. '
+    raise LayoutError(f'Диаграмма {d.id}: текст и блоки не помещаются на листе. '
                      'Уменьшите шрифт или разделите схему на уровни декомпозиции.')
 
 
