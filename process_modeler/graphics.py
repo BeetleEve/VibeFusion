@@ -13,57 +13,7 @@ PAPER = QColor('#fffbee')
 from .geometry import point, route, DIRECTIONS, WORK, PORTS, boundary_side, slide, move_segment
 
 
-def diagram_font(size):
-    font = QFont('Arial')
-    # Diagram coordinates are defined at 96 dpi. Using a pixel size prevents
-    # per-screen logical DPI from changing saved line wrapping and exported text.
-    font.setPixelSize(round(size*96/72))
-    font.setHintingPreference(QFont.PreferFullHinting)
-    return font
-
-
-def word_lines(text, metrics, width):
-    lines = []
-    for paragraph in text.split('\n'):
-        line = ''
-        for word in paragraph.split():
-            proposed = line+' '+word if line else word
-            if line and metrics.horizontalAdvance(proposed) > width:
-                lines.append(line)
-                line = word
-            else:
-                line = proposed
-        lines.append(line)
-    return lines
-
-
-def balanced_word_lines(text, metrics, width):
-    result = []
-    for paragraph in text.split('\n'):
-        greedy = word_lines(paragraph, metrics, width)
-        words = paragraph.split()
-        count = len(greedy)
-        if count <= 1:
-            result += greedy
-            continue
-        target = sum(metrics.horizontalAdvance(w) for w in words)/count
-        @lru_cache(None)
-        def solve(start, remaining):
-            if remaining == 0:
-                return (0, ()) if start == len(words) else (float('inf'), ())
-            best = (float('inf'), ())
-            for end in range(start+1, len(words)-remaining+2):
-                line = ' '.join(words[start:end])
-                length = metrics.horizontalAdvance(line)
-                if length > width and end > start+1:
-                    break
-                score, rest = solve(end, remaining-1)
-                candidate = ((length-target)**2+score, (line,)+rest)
-                if candidate[0] < best[0]:
-                    best = candidate
-            return best
-        result += list(solve(0, count)[1]) or greedy
-    return result
+from .typography import diagram_font, word_lines, balanced_word_lines, metrics
 
 
 def rounded_path(points):
@@ -106,7 +56,7 @@ class NodeItem(QGraphicsObject):
             p.drawLine(0, 0, int(n.w), 0)
             p.drawLine(0, int(n.h), int(n.w), int(n.h))
             p.drawLine(0, 0, 0, int(n.h))
-            column = max(14, QFontMetricsF(diagram_font(14)).horizontalAdvance(n.number)+6)
+            column = max(14, metrics(n, n.meta_font_size).horizontalAdvance(n.number)+6)
             p.drawLine(QPointF(column, 0), QPointF(column, n.h))
         else:
             p.drawRect(rect)
@@ -119,29 +69,31 @@ class NodeItem(QGraphicsObject):
                 p.setPen(QPen(QColor(n.color), 1.8))
         if not n.child and n.kind in ('activity', 'process'):
             p.drawLine(0, 12, 12, 0)
-        p.setFont(diagram_font(n.font_size))
-        area = rect.adjusted(8, 8, -8, -24)
+        p.setPen(QColor(n.text_color or n.color))
+        band = max(26, metrics(n, n.meta_font_size).height()+8)
+        p.setFont(diagram_font(n.font_size, n))
+        area = rect.adjusted(8, 8, -8, -band)
         if n.kind == 'process':
-            area = rect.adjusted(8, 24, -8, -8)
+            area = rect.adjusted(8, band, -8, -8)
         elif n.kind == 'store':
             area = rect.adjusted(column+6, 5, -5, -5)
         elif n.kind == 'external':
-            area = rect.adjusted(8, 30, -8, -6)
+            area = rect.adjusted(8, band, -8, -6)
         lines = balanced_word_lines(n.name, p.fontMetrics(), area.width())
         p.drawText(area, Qt.AlignHCenter | (Qt.AlignTop if n.kind == 'external' else Qt.AlignVCenter), '\n'.join(lines))
-        p.setFont(diagram_font(14))
+        p.setFont(diagram_font(n.meta_font_size, n))
         if n.kind == 'process':
-            p.drawText(QRectF(6, 4, n.w-12, 24), Qt.AlignRight | Qt.AlignTop, n.number)
+            p.drawText(QRectF(6, 4, n.w-12, band), Qt.AlignRight | Qt.AlignTop, n.number)
         elif n.kind == 'store':
             p.drawText(QRectF(0, 0, column, n.h), Qt.AlignCenter, n.number)
         elif n.kind == 'external':
-            p.drawText(QRectF(5, 5, n.w-10, 24), Qt.AlignLeft | Qt.AlignTop, n.number)
+            p.drawText(QRectF(5, 5, n.w-10, band), Qt.AlignLeft | Qt.AlignTop, n.number)
         elif n.kind == 'activity':
             p.drawText(rect.adjusted(5, 0, -5, -3), Qt.AlignRight | Qt.AlignBottom, n.number)
         if self.editor.model.show_costs and n.kind in ('activity', 'process'):
             cost = self.editor.model.total(n)
             if n.kind == 'process':
-                cost_rect, alignment = QRectF(6, 4, n.w-35, 24), Qt.AlignLeft | Qt.AlignTop
+                cost_rect, alignment = QRectF(6, 4, n.w-35, band), Qt.AlignLeft | Qt.AlignTop
             else:
                 cost_rect, alignment = rect.adjusted(5, 0, -30, -3), Qt.AlignLeft | Qt.AlignBottom
             p.drawText(cost_rect, alignment, f'{cost:,.2f}'.rstrip('0').rstrip('.') + ' ' + self.editor.model.currency)
@@ -197,8 +149,8 @@ class LabelItem(QGraphicsTextItem):
     def __init__(self, arrow, editor):
         super().__init__(arrow.name)
         self.arrow, self.editor = arrow, editor
-        self.setFont(diagram_font(arrow.font_size))
-        self.setDefaultTextColor(QColor(arrow.color))
+        self.setFont(diagram_font(arrow.font_size, arrow))
+        self.setDefaultTextColor(QColor(arrow.text_color or arrow.color))
         self.document().setDefaultTextOption(QTextOption(Qt.AlignLeft))
         option = self.document().defaultTextOption()
         option.setWrapMode(QTextOption.WordWrap)
@@ -248,6 +200,8 @@ class LabelItem(QGraphicsTextItem):
         self.resizing = False
         super().mouseReleaseEvent(e)
         self.arrow.label = [self.pos().x(), self.pos().y()]
+        self.arrow.label_leader = False
+        self.editor.refresh_arrows()
         self.editor.committed.emit()
 
     def mouseDoubleClickEvent(self, e):
@@ -259,11 +213,11 @@ class NoteItem(QGraphicsTextItem):
     def __init__(self, note, editor):
         super().__init__(note['text'])
         self.note, self.editor = note, editor
-        self.setFont(diagram_font(14))
+        self.setFont(diagram_font(note.get('font_size', 14), note))
         option = self.document().defaultTextOption()
         option.setWrapMode(QTextOption.WordWrap)
         self.document().setDefaultTextOption(option)
-        self.setDefaultTextColor(Qt.black)
+        self.setDefaultTextColor(QColor(note.get('text_color', '#000000')))
         self.setTextWidth(note.get('width', 300))
         self.setPos(note['x'], note['y'])
         self.setFlags(QGraphicsItem.ItemIsMovable | QGraphicsItem.ItemIsSelectable)
@@ -330,6 +284,7 @@ class ArrowItem(QGraphicsObject):
 
     def update_route(self):
         self.prepareGeometryChange()
+        self.leader = None
         self.points = route(self.editor, self.arrow)
         self.path = rounded_path(self.points)
         self.label.setTextWidth(max(self.arrow.label_width, self.label.minimum_width()))
@@ -342,6 +297,20 @@ class ArrowItem(QGraphicsObject):
                 self.label.setPos(a.x()+9, (a.y()+b.y())/2-20)
         else:
             self.label.setPos(*self.arrow.label)
+        if self.arrow.label_leader:
+            box = self.label.sceneBoundingRect()
+            center = box.center()
+            candidates = []
+            for start, end in zip(self.points, self.points[1:]):
+                delta = end-start
+                length = delta.x()**2+delta.y()**2
+                t = max(0, min(1, ((center-start).x()*delta.x()+(center-start).y()*delta.y())/length)) if length else 0
+                q = start+delta*t
+                candidates.append(((q-center).manhattanLength(), q))
+            if candidates:
+                q = min(candidates, key=lambda pair: pair[0])[1]
+                edge = QPointF(max(box.left(), min(box.right(), q.x())), max(box.top(), min(box.bottom(), q.y())))
+                self.leader = (q, edge)
         if not self.drag_state:
             self.update_handles()
         self.update()
@@ -359,7 +328,10 @@ class ArrowItem(QGraphicsObject):
             self.handles += [Handle(self, i, (a+b)/2) for i, (a, b) in enumerate(zip(self.points, self.points[1:])) if (b-a).manhattanLength() > 30]
 
     def boundingRect(self):
-        return self.path.boundingRect().adjusted(-12, -12, 12, 12)
+        rect = self.path.boundingRect()
+        if self.leader:
+            rect = rect.united(QRectF(*self.leader).normalized())
+        return rect.adjusted(-12, -12, 12, 12)
 
     def shape(self):
         from PySide6.QtGui import QPainterPathStroker
@@ -380,6 +352,9 @@ class ArrowItem(QGraphicsObject):
         p.setPen(QPen(color, .9 if selected else 1.1, Qt.DashLine if a.dashed else Qt.SolidLine))
         p.setBrush(Qt.NoBrush)
         p.drawPath(self.path)
+        if self.leader:
+            p.setPen(QPen(QColor(a.text_color or a.color), .6))
+            p.drawLine(*self.leader)
         if len(self.points) > 1:
             tip, prev = self.points[-1], self.points[-2]
             angle = math.atan2(tip.y()-prev.y(), tip.x()-prev.x())
@@ -693,15 +668,33 @@ class DiagramScene(QGraphicsScene):
             p.drawLine(600, y, 1025, y)
         for x in (225, 900):
             p.drawLine(x, 770, x, 840)
-        p.setFont(diagram_font(14))
+        p.setFont(diagram_font(self.diagram.font_size, self.diagram))
         def text(x, y, w, h, value, align=Qt.AlignLeft | Qt.AlignTop):
+            p.save()
+            p.setPen(QColor(self.diagram.text_color))
+            size = self.diagram.font_size
+            while size > 7:
+                p.setFont(diagram_font(size, self.diagram))
+                fm = p.fontMetrics()
+                lines = word_lines(value, fm, w) if align & Qt.TextWordWrap else [value]
+                if len(lines)*fm.height() <= h and (align & Qt.TextWordWrap or fm.horizontalAdvance(value) <= w):
+                    break
+                size -= 1
+            p.setFont(diagram_font(size, self.diagram))
+            if not align & Qt.TextWordWrap:
+                value = p.fontMetrics().elidedText(value, Qt.ElideRight, int(w))
+            else:
+                value = '\n'.join(word_lines(value, p.fontMetrics(), w))
+                align = align & ~Qt.TextWordWrap
+            p.setClipRect(QRectF(x, y, w, h))
             p.drawText(QRectF(x, y, w, h), align, value)
+            p.restore()
         text(5, 4, 100, 50, 'USED AT:')
-        text(110, 4, 325, 30, p.fontMetrics().elidedText('AUTHOR:  '+self.model.author, Qt.ElideRight, 325))
-        text(110, 28, 325, 30, p.fontMetrics().elidedText('PROJECT:  '+self.model.name, Qt.ElideRight, 325))
+        text(110, 4, 325, 30, 'AUTHOR:  '+self.model.author)
+        text(110, 28, 325, 30, 'PROJECT:  '+self.model.name)
         text(440, 4, 158, 30, 'DATE: '+self.model.created)
         text(440, 28, 158, 30, 'REV:   '+self.model.revision)
-        text(110, 78, 480, 25, 'NOTES:  1  2  3  4  5  6  7  8  9  10')
+        text(110, 78, 480, 22, 'NOTES:  1  2  3  4  5  6  7  8  9  10')
         for i, status in enumerate(('WORKING', 'DRAFT', 'RECOMMENDED', 'PUBLICATION')):
             text(630, i*25+2, 175, 24, status)
             if status == self.model.status:

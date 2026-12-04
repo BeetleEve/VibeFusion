@@ -31,6 +31,11 @@ class Node:
     color: str = '#000000'
     font_size: int = 14
     child: str = ''
+    font_family: str = 'Arial'
+    font_bold: bool = False
+    font_italic: bool = False
+    text_color: str = ''
+    meta_font_size: int = 14
 
 
 @dataclass
@@ -60,6 +65,11 @@ class Arrow:
     tunnel_end: bool = False
     label_width: float = 190
     font_size: int = 14
+    font_family: str = 'Arial'
+    font_bold: bool = False
+    font_italic: bool = False
+    text_color: str = ''
+    label_leader: bool = False
 
 
 @dataclass
@@ -71,6 +81,11 @@ class Diagram:
     nodes: list[Node] = field(default_factory=list)
     arrows: list[Arrow] = field(default_factory=list)
     notes: list = field(default_factory=list)
+    font_size: int = 14
+    font_family: str = 'Arial'
+    font_bold: bool = False
+    font_italic: bool = False
+    text_color: str = '#000000'
 
     def node(self, id):
         return next((n for n in self.nodes if n.id == id), None)
@@ -79,6 +94,26 @@ class Diagram:
 def next_number(diagram, kind):
     numbers = [int(n.number) for n in diagram.nodes if n.kind == kind and n.number.isdigit()]
     return str(max(numbers, default=0)+1)
+
+
+TEXT_FIELDS = ('font_family', 'font_size', 'font_bold', 'font_italic', 'text_color')
+
+
+def text_style(obj):
+    get = obj.get if isinstance(obj, dict) else lambda k, default=None: getattr(obj, k, default)
+    return {'font_family': get('font_family', 'Arial'), 'font_size': get('font_size', 14),
+            'font_bold': get('font_bold', False), 'font_italic': get('font_italic', False),
+            'text_color': get('text_color') or get('color', '#000000')}
+
+
+def validate_text_style(obj):
+    style = text_style(obj)
+    if not isinstance(style['font_family'], str) or not style['font_family'].strip() or len(style['font_family']) > 200:
+        raise ValueError('Неверная гарнитура текста.')
+    if not isinstance(style['font_size'], int) or not 7 <= style['font_size'] <= 48:
+        raise ValueError('Размер шрифта должен быть от 7 до 48.')
+    if any(not isinstance(style[k], bool) for k in ('font_bold', 'font_italic')) or not isinstance(style['text_color'], str):
+        raise ValueError('Неверное оформление текста.')
 
 
 @dataclass
@@ -97,6 +132,50 @@ class Model:
 
     def dumps(self):
         return json.dumps({'format': 'process-modeler', 'version': 1, 'rendering': 2, **asdict(self)}, ensure_ascii=False, indent=2)
+
+    def apply_text_style(self, style, scope, diagram_id, obj=None):
+        validate_text_style(style)
+        diagrams = self.diagrams if scope == 'model' else [self.diagram(diagram_id)]
+        if scope not in ('element', 'page', 'model') or any(d is None for d in diagrams):
+            raise ValueError('Неверная область применения текста.')
+        for d in diagrams:
+            targets = [obj] if scope == 'element' else [d, *d.nodes, *d.arrows, *d.notes]
+            for target in targets:
+                if target is None:
+                    raise ValueError('Выберите элемент текста.')
+                for key in TEXT_FIELDS:
+                    if isinstance(target, dict):
+                        target[key] = style[key]
+                    else:
+                        setattr(target, key, style[key])
+                if isinstance(target, Node):
+                    target.meta_font_size = style['font_size']
+        return {d.id for d in diagrams}
+
+    def rename_arrows(self, old, new):
+        # Explicit line breaks are a formatting choice, not a different flow name.
+        key = ' '.join(old.split())
+        changed = set()
+        for d in self.diagrams:
+            for a in d.arrows:
+                if ' '.join(a.name.split()) == key:
+                    a.name = new
+                    changed.add(d.id)
+        return changed
+
+    def accept_edits(self, candidate):
+        """Commit a checked property transaction while retaining item identities."""
+        import copy
+        for d in self.diagrams:
+            updated = candidate.diagram(d.id)
+            for n in d.nodes:
+                n.__dict__.update(copy.deepcopy(updated.node(n.id).__dict__))
+            for a in d.arrows:
+                other = next(item for item in updated.arrows if item.id == a.id)
+                a.__dict__.update(copy.deepcopy(other.__dict__))
+            for key, value in updated.__dict__.items():
+                if key not in ('nodes', 'arrows'):
+                    setattr(d, key, copy.deepcopy(value))
 
     @classmethod
     def loads(cls, text):
@@ -137,11 +216,13 @@ class Model:
         if len(set(ids)) != len(ids):
             raise ValueError('Повтор идентификатора диаграммы.')
         for d in self.diagrams:
+            validate_text_style(d)
             if not all(isinstance(s, str) for s in (d.id, d.title, d.notation, d.parent)):
                 raise ValueError('Неверные поля диаграммы.')
             if not isinstance(d.notes, list):
                 raise ValueError('Неверный список примечаний.')
             for note in d.notes:
+                validate_text_style(note)
                 if not isinstance(note, dict) or not isinstance(note.get('text'), str) or not all(isinstance(note.get(k), (int, float)) and math.isfinite(note[k]) for k in ('x', 'y')):
                     raise ValueError('Неверное примечание.')
                 if 'width' in note and (not isinstance(note['width'], (int, float)) or not math.isfinite(note['width']) or not 30 <= note['width'] <= 2000):
@@ -160,6 +241,9 @@ class Model:
             if len(node_ids) != len(d.nodes) or len({a.id for a in d.arrows}) != len(d.arrows):
                 raise ValueError('Повтор идентификатора элемента.')
             for n in d.nodes:
+                validate_text_style(n)
+                if not isinstance(n.meta_font_size, int) or not 7 <= n.meta_font_size <= 48:
+                    raise ValueError('Неверный размер номера и стоимости.')
                 if not all(isinstance(s, str) for s in (n.id, n.name, n.kind, n.number, n.definition, n.author, n.fill, n.color, n.child)) or not isinstance(n.font_size, int) or not 7 <= n.font_size <= 48:
                     raise ValueError('Неверные свойства блока.')
                 if n.kind not in ('activity', 'process', 'external', 'store') or n.child and n.child not in ids:
@@ -169,6 +253,7 @@ class Model:
                 if any(not isinstance(v, (int, float)) or not math.isfinite(v) for v in (n.x, n.y, n.w, n.h, n.cost, n.frequency, n.duration)) or n.w < 40 or n.h < 35 or min(n.cost, n.frequency, n.duration) < 0:
                     raise ValueError('Неверные размеры или стоимость блока.')
             for a in d.arrows:
+                validate_text_style(a)
                 if not all(isinstance(s, str) for s in (a.id, a.name, a.definition, a.color)):
                     raise ValueError('Неверные свойства стрелки.')
                 for e in (a.source, a.target):

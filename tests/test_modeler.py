@@ -68,7 +68,7 @@ class ModelTests(unittest.TestCase):
         m = example_model()
         d = m.diagram('A1')
         d.notes.append({'text': 'Заметка', 'x': 50, 'y': 650})
-        result = dsl.parse(dsl.dump(m))
+        result = dsl.parse(dsl.dump(m), auto_layout=False)
         self.assertEqual(len(result.diagrams), 5)
         for a, b in zip(d.arrows, result.diagram('A1').arrows):
             self.assertEqual(a.id, b.id)

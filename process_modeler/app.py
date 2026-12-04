@@ -19,7 +19,7 @@ from PySide6.QtGui import QPageSize, QPageLayout
 from .model import Model, Node, Arrow, uid, new_model, next_number
 from .dsl import parse, EXAMPLE_IDEF0, EXAMPLE_DFD
 from .demo import example_model
-from .dialogs import NewDialog, ModelDialog, PropertiesDialog, CodeDialog, DecomposeDialog
+from .dialogs import NewDialog, ModelDialog, PropertiesDialog, CodeDialog, DecomposeDialog, TextSettingsDialog
 from .graphics import DiagramScene, DiagramView, NodeItem, ArrowItem, LabelItem, NoteItem
 
 
@@ -195,6 +195,8 @@ class MainWindow(QMainWindow):
         for a in (self.decompose_action, self.parent_action):
             diagram.addAction(a)
         diagram.addAction(self.action('Diagram Title…', self.rename_diagram))
+        diagram.addAction(self.action('Авторазмещение', self.auto_layout, 'Ctrl+Shift+L'))
+        diagram.addAction(self.action('Настройки текста…', self.text_settings))
         diagram.addAction(self.action('Reset Selected Arrow Routing', self.reset_routing))
         dictionary = bar.addMenu('D&ictionary')
         dictionary.addAction(self.action('Activities…', lambda: self.dictionary(False)))
@@ -497,6 +499,24 @@ class MainWindow(QMainWindow):
         if dialog.exec() == QDialog.Accepted:
             self.scene.reload()
             self.checkpoint()
+
+    def text_settings(self):
+        if TextSettingsDialog(self.model, self.scene.diagram.id, self).exec() == QDialog.Accepted:
+            self.scene.reload()
+            self.checkpoint()
+
+    def auto_layout(self):
+        from copy import deepcopy
+        from .layout import layout_model
+        candidate = deepcopy(self.model)
+        try:
+            layout_model(candidate, {self.scene.diagram.id}, force=True)
+        except ValueError as e:
+            QMessageBox.warning(self, 'Авторазмещение', str(e))
+            return
+        self.model.accept_edits(candidate)
+        self.scene.reload()
+        self.checkpoint()
 
     def model_properties(self):
         if ModelDialog(self.model, self).exec() == QDialog.Accepted:
@@ -838,7 +858,7 @@ class MainWindow(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName('VibeFusion')
-    app.setApplicationVersion('0.1.0')
+    app.setApplicationVersion('0.2.0')
     app.setOrganizationName('BeetleEve')
     app.setStyle('Windows')
     app.setFont(QFont('Tahoma', 9))

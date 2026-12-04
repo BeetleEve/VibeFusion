@@ -3,8 +3,10 @@ from PySide6.QtGui import QFont, QColor
 from PySide6.QtWidgets import (QDialog, QVBoxLayout, QHBoxLayout, QFormLayout, QLineEdit,
     QTextEdit, QPlainTextEdit, QTabWidget, QWidget, QDialogButtonBox, QDoubleSpinBox,
     QSpinBox, QComboBox, QPushButton, QColorDialog, QCheckBox, QLabel, QGroupBox,
-    QRadioButton, QMessageBox, QFileDialog, QSplitter)
-from .model import Node
+    QRadioButton, QMessageBox, QFileDialog, QSplitter, QFontComboBox)
+from .model import Node, text_style
+from copy import deepcopy
+from .layout import layout_model
 from . import dsl
 
 
@@ -59,10 +61,73 @@ class NewDialog(QDialog):
         buttons(self, layout)
 
 
+class FontControls(QWidget):
+    def __init__(self, obj, parent=None, element=True):
+        super().__init__(parent)
+        self.initial = text_style(obj)
+        f = QFormLayout(self)
+        f.setContentsMargins(0, 0, 0, 0)
+        self.family = QFontComboBox()
+        self.family.setCurrentFont(QFont(self.initial['font_family']))
+        self.size = QSpinBox()
+        self.size.setRange(7, 48)
+        self.size.setValue(self.initial['font_size'])
+        self.bold, self.italic = QCheckBox('Полужирный'), QCheckBox('Курсив')
+        self.bold.setChecked(self.initial['font_bold'])
+        self.italic.setChecked(self.initial['font_italic'])
+        self.color = self.initial['text_color']
+        self.color_button = QPushButton(self.color)
+        self.color_button.clicked.connect(self.choose_color)
+        self.scope = QComboBox()
+        if element:
+            self.scope.addItem('Только этот элемент', 'element')
+        self.scope.addItem('Весь текст на текущем листе', 'page')
+        self.scope.addItem('Весь текст во всей модели', 'model')
+        for label, control in [('Шрифт:', self.family), ('Размер:', self.size),
+                               ('', self.bold), ('', self.italic), ('Цвет текста:', self.color_button),
+                               ('Применить к:', self.scope)]:
+            f.addRow(label, control)
+
+    def choose_color(self):
+        color = QColorDialog.getColor(QColor(self.color), self)
+        if color.isValid():
+            self.color = color.name()
+            self.color_button.setText(self.color)
+
+    def value(self):
+        return dict(font_family=self.family.currentFont().family(), font_size=self.size.value(),
+                    font_bold=self.bold.isChecked(), font_italic=self.italic.isChecked(), text_color=self.color)
+
+
+class TextSettingsDialog(QDialog):
+    def __init__(self, model, diagram_id, parent=None):
+        super().__init__(parent)
+        self.model, self.diagram_id = model, diagram_id
+        self.setWindowTitle('Настройки текста')
+        self.resize(450, 320)
+        layout = QVBoxLayout(self)
+        self.font = FontControls(model.diagram(diagram_id), element=False)
+        layout.addWidget(self.font)
+        layout.addWidget(QLabel('Блоки, подписи стрелок, примечания, номера и рамка листа.'))
+        buttons(self, layout)
+
+    def accept(self):
+        candidate = deepcopy(self.model)
+        try:
+            affected = candidate.apply_text_style(self.font.value(), self.font.scope.currentData(), self.diagram_id)
+            layout_model(candidate, affected)
+        except ValueError as e:
+            QMessageBox.warning(self, 'Настройки текста', str(e))
+            return
+        self.model.accept_edits(candidate)
+        super().accept()
+
+
 class PropertiesDialog(QDialog):
     def __init__(self, obj, model, parent=None):
         super().__init__(parent)
-        self.obj = obj
+        self.obj, self.model = obj, model
+        self.diagram_id = next(d.id for d in model.diagrams if any(o is obj for o in [*d.nodes, *d.arrows]))
         self.is_node = isinstance(obj, Node)
         self.setWindowTitle({'activity': 'Activity Properties', 'process': 'Activity Properties (DFD)', 'external': 'External Reference Properties', 'store': 'Data Store Properties'}[obj.kind] if self.is_node else 'Arrow Properties')
         self.resize(620, 560)
@@ -84,16 +149,18 @@ class PropertiesDialog(QDialog):
             self.number = QLineEdit(obj.number)
             name.addRow('Author:', self.author)
             name.addRow('Number:', self.number)
+        if not self.is_node:
+            self.rename_all = QCheckBox('Переименовать все одноимённые стрелки во всей модели')
+            name.addRow(self.rename_all)
         definition = tab('Definition')
         self.definition = QTextEdit(obj.definition)
         self.definition.setAcceptRichText(False)
         definition.addRow('Definition / Note:', self.definition)
         style = tab('Font / Color' if self.is_node else 'Style / Color')
+        self.font = FontControls(obj)
+        style.addRow(self.font)
+        self.font_size = self.arrow_font_size = self.font.size
         if not self.is_node:
-            self.arrow_font_size = QSpinBox()
-            self.arrow_font_size.setRange(7, 48)
-            self.arrow_font_size.setValue(obj.font_size)
-            style.addRow('Arial Regular size:', self.arrow_font_size)
             self.label_width = number(obj.label_width, 2000, 0)
             self.label_width.setMinimum(30)
             style.addRow('Label width:', self.label_width)
@@ -105,7 +172,7 @@ class PropertiesDialog(QDialog):
                 self.color = color.name()
                 color_button.setText(self.color)
         color_button.clicked.connect(choose_color)
-        style.addRow('Line / text color:', color_button)
+        style.addRow('Цвет линии:', color_button)
         if self.is_node:
             self.fill = obj.fill
             fill_button = QPushButton(obj.fill)
@@ -116,10 +183,6 @@ class PropertiesDialog(QDialog):
                     fill_button.setText(self.fill)
             fill_button.clicked.connect(choose_fill)
             style.addRow('Box fill:', fill_button)
-            self.font_size = QSpinBox()
-            self.font_size.setRange(7, 48)
-            self.font_size.setValue(obj.font_size)
-            style.addRow('Arial size:', self.font_size)
             if obj.kind in ('activity', 'process'):
                 costs = tab('Costs')
                 self.cost = number(obj.cost)
@@ -152,7 +215,14 @@ class PropertiesDialog(QDialog):
         if not self.name.toPlainText().strip():
             QMessageBox.warning(self, 'Name', 'Укажите название элемента.')
             return
-        o = self.obj
+        candidate = deepcopy(self.model)
+        d = candidate.diagram(self.diagram_id)
+        o = d.node(self.obj.id) if self.is_node else next(a for a in d.arrows if a.id == self.obj.id)
+        affected = {d.id} if self.name.toPlainText().strip() != self.obj.name else set()
+        if not self.is_node and self.label_width.value() != self.obj.label_width:
+            affected.add(d.id)
+        if not self.is_node and self.rename_all.isChecked():
+            affected |= candidate.rename_arrows(self.obj.name, self.name.toPlainText().strip())
         o.name, o.definition, o.color = self.name.toPlainText().strip(), self.definition.toPlainText(), self.color
         if self.is_node:
             o.author, o.number = self.author.text(), self.number.text()
@@ -162,6 +232,14 @@ class PropertiesDialog(QDialog):
         else:
             o.dashed, o.tunnel_start, o.tunnel_end = self.dashed.isChecked(), self.tunnel_start.isChecked(), self.tunnel_end.isChecked()
             o.font_size, o.label_width = self.arrow_font_size.value(), self.label_width.value()
+        try:
+            if self.font.value() != self.font.initial or self.font.scope.currentData() != 'element':
+                affected |= candidate.apply_text_style(self.font.value(), self.font.scope.currentData(), d.id, o)
+            layout_model(candidate, affected)
+        except ValueError as e:
+            QMessageBox.warning(self, 'Свойства элемента', str(e))
+            return
+        self.model.accept_edits(candidate)
         super().accept()
 
 

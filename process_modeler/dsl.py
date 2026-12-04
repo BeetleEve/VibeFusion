@@ -44,7 +44,7 @@ P2.left --> E1.bottom : "Подтверждение"
 '''
 
 
-def parse(text):
+def parse(text, auto_layout=True):
     model = Model()
     notation, diagram = 'IDEF0', None
     pending = []
@@ -167,6 +167,9 @@ def parse(text):
                 if n:
                     n.child = d.id
     model.validate()
+    if auto_layout:
+        from .layout import layout_model
+        layout_model(model)
     return model
 
 
