@@ -858,7 +858,7 @@ class MainWindow(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     app.setApplicationName('VibeFusion')
-    app.setApplicationVersion('0.2.1')
+    app.setApplicationVersion('0.2.2')
     app.setOrganizationName('BeetleEve')
     app.setStyle('Windows')
     app.setFont(QFont('Tahoma', 9))

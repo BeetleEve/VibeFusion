@@ -136,6 +136,39 @@ class EditorTests(unittest.TestCase):
         self.w.redo()
         self.assertEqual((self.w.scene.diagram.nodes[0].x, self.w.scene.diagram.nodes[0].y), moved)
 
+    def test_resize_all_edges_and_corners_keeps_opposite_edges_fixed(self):
+        for edges in ('l', 'r', 't', 'b', 'lt', 'rt', 'lb', 'rb'):
+            with self.subTest(edges=edges):
+                model = new_model()
+                n = model.diagrams[0].nodes[0]
+                n.x, n.y, n.w, n.h = 300, 300, 240, 140
+                self.w.replace_model(model)
+                self.w.scene.nodes[n.id].setSelected(True)
+                APP.processEvents()
+                x = n.x if 'l' in edges else n.x+n.w if 'r' in edges else n.x+n.w/2
+                y = n.y if 't' in edges else n.y+n.h if 'b' in edges else n.y+n.h/2
+                start = self.w.view.mapFromScene(QPointF(x, y))
+                self.drag(start, start+QPoint(-25 if 'l' in edges else 25 if 'r' in edges else 0,
+                                              -20 if 't' in edges else 20 if 'b' in edges else 0))
+                self.assertGreater(n.w, 240) if any(e in edges for e in 'lr') else self.assertEqual(n.w, 240)
+                self.assertGreater(n.h, 140) if any(e in edges for e in 'tb') else self.assertEqual(n.h, 140)
+                self.assertEqual(n.x+n.w, 540) if 'l' in edges else self.assertEqual(n.x, 300)
+                self.assertEqual(n.y+n.h, 440) if 't' in edges else self.assertEqual(n.y, 300)
+                changed = (n.x, n.y, n.w, n.h)
+                self.w.undo()
+                restored = self.w.scene.diagram.nodes[0]
+                self.assertEqual((restored.x, restored.y, restored.w, restored.h), (300, 300, 240, 140))
+                self.w.redo()
+                restored = self.w.scene.diagram.nodes[0]
+                self.assertEqual((restored.x, restored.y, restored.w, restored.h), changed)
+
+    def test_canvas_outside_page_matches_paper(self):
+        from process_modeler.graphics import PAPER
+        self.w.view.zoom(25)
+        APP.processEvents()
+        image = self.w.view.viewport().grab().toImage()
+        self.assertEqual(image.pixelColor(image.width()-20, image.height()-20).name(), PAPER.name())
+
     def test_resize_and_label_drag(self):
         n = self.w.scene.diagram.nodes[0]
         self.w.scene.nodes[n.id].setSelected(True)

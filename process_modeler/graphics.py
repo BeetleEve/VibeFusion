@@ -102,11 +102,12 @@ class NodeItem(QGraphicsObject):
             p.setBrush(Qt.NoBrush)
             p.drawRect(rect.adjusted(-3, -3, 3, 3))
             p.setBrush(Qt.black)
-            for x, y in ((0, 0), (n.w, 0), (0, n.h), (n.w, n.h)):
+            for x, y in ((0, 0), (n.w, 0), (0, n.h), (n.w, n.h),
+                         (n.w/2, 0), (n.w/2, n.h), (0, n.h/2), (n.w, n.h/2)):
                 p.drawRect(QRectF(x-3, y-3, 6, 6))
 
     def itemChange(self, change, value):
-        if change == QGraphicsItem.ItemPositionChange and self.scene():
+        if change == QGraphicsItem.ItemPositionChange and self.scene() and not self.resizing:
             return QPointF(max(15, min(1170-self.node.w, round(value.x()/5)*5)),
                            max(125, min(755-self.node.h, round(value.y()/5)*5)))
         if change == QGraphicsItem.ItemPositionHasChanged and self.scene():
@@ -114,30 +115,68 @@ class NodeItem(QGraphicsObject):
             self.editor.refresh_arrows()
         return super().itemChange(change, value)
 
+    def resize_edges(self, pos):
+        if not self.isSelected():
+            return ''
+        views = self.editor.views()
+        scale = views[0].transform().m11() if views else 1
+        margin = 7/max(.1, scale)
+        n = self.node
+        horizontal = 'l' if abs(pos.x()) <= margin else 'r' if abs(pos.x()-n.w) <= margin else ''
+        vertical = 't' if abs(pos.y()) <= margin else 'b' if abs(pos.y()-n.h) <= margin else ''
+        return horizontal+vertical
+
     def hoverMoveEvent(self, e):
-        self.setCursor(Qt.SizeFDiagCursor if (e.pos()-QPointF(self.node.w, self.node.h)).manhattanLength() < 18 else Qt.SizeAllCursor)
+        edges = self.resize_edges(e.pos())
+        cursor = Qt.SizeAllCursor
+        if len(edges) == 2:
+            cursor = Qt.SizeFDiagCursor if edges in ('lt', 'rb') else Qt.SizeBDiagCursor
+        elif edges in ('l', 'r'):
+            cursor = Qt.SizeHorCursor
+        elif edges:
+            cursor = Qt.SizeVerCursor
+        self.setCursor(cursor)
         super().hoverMoveEvent(e)
 
     def mousePressEvent(self, e):
-        if e.button() == Qt.LeftButton and self.isSelected() and (e.pos()-QPointF(self.node.w, self.node.h)).manhattanLength() < 18:
-            self.resizing = True
+        edges = self.resize_edges(e.pos())
+        if e.button() == Qt.LeftButton and edges:
+            self.resizing = edges
+            self.resize_origin = (QPointF(e.scenePos()), self.node.x, self.node.y, self.node.w, self.node.h)
             e.accept()
         else:
             super().mousePressEvent(e)
 
     def mouseMoveEvent(self, e):
         if self.resizing:
+            press, x, y, w, h = self.resize_origin
+            delta = e.scenePos()-press
+            dx, dy = round(delta.x()/5)*5, round(delta.y()/5)*5
+            left, top, right, bottom = x, y, x+w, y+h
+            if 'l' in self.resizing:
+                left = max(15, min(right-90, x+dx))
+            if 'r' in self.resizing:
+                right = max(left+90, min(1180, x+w+dx))
+            if 't' in self.resizing:
+                top = max(125, min(bottom-60, y+dy))
+            if 'b' in self.resizing:
+                bottom = max(top+60, min(760, y+h+dy))
             self.prepareGeometryChange()
-            self.node.w = max(90, min(1180-self.node.x, round(e.pos().x()/5)*5))
-            self.node.h = max(60, min(760-self.node.y, round(e.pos().y()/5)*5))
+            self.node.w, self.node.h = right-left, bottom-top
+            self.setPos(left, top)
+            self.node.x, self.node.y = left, top
             self.update()
             self.editor.refresh_arrows()
+            e.accept()
         else:
             super().mouseMoveEvent(e)
 
     def mouseReleaseEvent(self, e):
-        self.resizing = False
-        super().mouseReleaseEvent(e)
+        if self.resizing:
+            self.resizing = False
+            e.accept()
+        else:
+            super().mouseReleaseEvent(e)
         self.editor.committed.emit()
 
     def mouseDoubleClickEvent(self, e):
@@ -473,7 +512,7 @@ class DiagramScene(QGraphicsScene):
         self.hover_endpoint = None
         self.pointer = None
         self.setSceneRect(-10, -10, 1220, 860)
-        self.setBackgroundBrush(QColor('#a9a9a9'))
+        self.setBackgroundBrush(PAPER)
         self.nodes, self.arrows = {}, {}
         self.reload()
 
