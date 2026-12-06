@@ -1,5 +1,6 @@
 # Build with: python -m PyInstaller --noconfirm VibeFusion.spec
 from pathlib import Path
+import sys
 
 root = Path(SPECPATH)
 a = Analysis(
@@ -21,6 +22,6 @@ exe = EXE(
     pyz, a.scripts, a.binaries, a.datas,
     [], name='VibeFusion', debug=False, bootloader_ignore_signals=False,
     strip=False, upx=False, console=False, disable_windowed_traceback=False,
-    version=str(root / 'packaging' / 'windows-version.txt'),
-    icon=str(root / 'packaging' / 'VibeFusion.ico'),
+    version=str(root / 'packaging' / 'windows-version.txt') if sys.platform == 'win32' else None,
+    icon=str(root / 'packaging' / 'VibeFusion.ico') if sys.platform == 'win32' else None,
 )

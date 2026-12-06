@@ -1,0 +1,40 @@
+name: Linux release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-xkb1 libxkbcommon-x11-0 fonts-liberation
+          pip install -r requirements-build.txt
+      - name: Build Linux executable
+        run: python -m PyInstaller --noconfirm VibeFusion.spec
+      - name: Check standalone application
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          chmod +x dist/VibeFusion
+          cd dist
+          ./VibeFusion --smoke-test smoke-linux.json
+          cat smoke-linux.json
+      - name: Package
+        run: |
+          mkdir -p dist/VibeFusion-Linux-x86_64
+          cp dist/VibeFusion THIRD_PARTY_NOTICES.md dist/VibeFusion-Linux-x86_64/
+          printf 'VibeFusion for Linux x86_64\n\nRun ./VibeFusion (no Python required).\nUbuntu 24.04 or newer, glibc 2.39+. Desktop Qt/X11 dependencies may be needed.\n' > dist/VibeFusion-Linux-x86_64/README.txt
+          cd dist
+          tar -czf VibeFusion-Linux-x86_64.tar.gz VibeFusion-Linux-x86_64
+          sha256sum VibeFusion-Linux-x86_64.tar.gz > SHA256SUMS-Linux.txt
+      - name: Publish Linux download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.2.2 dist/VibeFusion-Linux-x86_64.tar.gz dist/SHA256SUMS-Linux.txt
